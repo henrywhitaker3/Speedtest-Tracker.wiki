@@ -1,5 +1,7 @@
 A docker image is available [here](https://hub.docker.com/r/henrywhitaker3/speedtest-tracker), you can create a new conatiner by running:
 
+# Using Docker create
+
 ```bash
 docker create \
       --name=speedtest \
@@ -10,14 +12,14 @@ docker create \
       henrywhitaker3/speedtest-tracker
 ```
 
-### Using Docker Compose
+# Using Docker Compose
 
 ```yml
 version: '3.3'
 services:
     speedtest:
         container_name: speedtest
-        image: henrywhitaker3/speedtest-tracker:dev
+        image: henrywhitaker3/speedtest-tracker
         ports:
             - 8765:80
         volumes:
@@ -26,8 +28,6 @@ services:
             - TZ=
             - PGID=
             - PUID=
-            - SLACK_WEBHOOK=
-            - BASE_PATH=/speedtest
             - OOKLA_EULA_GDPR=true
         logging:
             driver: "json-file"
@@ -37,7 +37,17 @@ services:
         restart: unless-stopped
 ```
 
-#### Parameters
+
+# Images
+
+There are 2 different docker images:
+
+| Tag | Description |
+| :----: | --- |
+| latest | This is the stable release of the app |
+| dev | This release has more features, although could have some bugs |
+
+# Parameters
 
 Container images are configured using parameters passed at runtime (such as those above). These parameters are separated by a colon and indicate `<external>:<internal>` respectively. For example, `-p 8080:80` would expose port `80` from inside the container to be accessible from the host's IP on port `8080` outside the container.
 
