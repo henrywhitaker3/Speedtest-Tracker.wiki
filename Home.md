@@ -1,5 +1,6 @@
 # Installation Instructions
 [Manual Installation](https://github.com/henrywhitaker3/Speedtest-Tracker/wiki/Manual-Installation)
+
 [Docker Installation](https://github.com/henrywhitaker3/Speedtest-Tracker/wiki/Docker-Installation)
 
 # FAQ
