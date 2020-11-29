@@ -74,31 +74,32 @@ To get speed test results every hour, you need to add a cronjob, run `sudo cront
 
 # Queue Setup
 
-```bash
-sudo apt install supervisor
-```
 
 ```bash
-sudo vim /etc/supervisor/conf.d/laravel-worker.conf
+sudo vim /etc/systemd/system/speedtest.service
 ```
 
 Add the following, updating the `command` and user `values`:
 
 ```bash
-[program:laravel-worker]
-process_name=%(program_name)s_%(process_num)02d
-command=php /path/to/project/artisan queue:work
-autostart=true
-autorestart=true
-user=<user>
-numprocs=1
-redirect_stderr=true
+[Unit]
+Description=Runs and keeps alive the artisan queue:work process
+OnFailure=failure-notify@%n.service
+
+[Service]
+User=root
+Restart=always
+WorkingDirectory=/home/henry/Speedtest-Tracker
+ExecStart=/usr/bin/php artisan queue:work
+
+[Install]
+WantedBy=default.target
 ```
 
 Then run:
 
 ```bash
-sudo supervisorctl reread
-sudo supervisorctl update
-sudo supervisorctl restart all
+sudo systemctl daemon-reload
+sudo systemctl enable speedtest.service
+sudo systemctl start speedtest.service
 ```
