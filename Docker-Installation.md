@@ -47,6 +47,10 @@ There are 2 different docker images:
 | latest | This is the stable release of the app |
 | dev | This release has more features, although could have some bugs |
 
+## Raspberry Pi / arm
+
+Due to docker hub limitations, there isn't a pre-built image that will work on arm devices, you can run [this](https://gist.github.com/henrywhitaker3/c6663036a0ae4355843c34cb84859d97#file-speedtest-sh) script on a pi to build an image for a pi. Use the `--dev` argument when calling the script to build the `dev` image.
+
 # Parameters
 
 Container images are configured using parameters passed at runtime (such as those above). These parameters are separated by a colon and indicate `<external>:<internal>` respectively. For example, `-p 8080:80` would expose port `80` from inside the container to be accessible from the host's IP on port `8080` outside the container.
